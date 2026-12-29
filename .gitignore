@@ -1,0 +1,25 @@
+# secrets and local state
+.env
+.env.*
+!.env.example
+.local/
+
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# node
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# editors and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

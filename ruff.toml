@@ -1,0 +1,16 @@
+line-length = 120
+target-version = "py312"
+extend-exclude = ["backend/migrations/versions"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "S"]
+ignore = ["E501", "RUF001", "RUF012", "S603"]
+
+[lint.per-file-ignores]
+"backend/tests/*" = ["S101", "S105", "S106"]
+"backend/app/ml/rules.py" = ["S101"]
+"scripts/*" = ["UP036", "S310", "S607", "S311"]
+"ml/*" = ["S311"]
+
+[lint.isort]
+known-first-party = ["app", "phrases"]

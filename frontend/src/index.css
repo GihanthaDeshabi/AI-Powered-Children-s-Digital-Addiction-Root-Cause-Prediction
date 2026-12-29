@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/onest';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --sunken: #f4f6fb;
+  --line: #e4e8f1;
+  --ink: #10172e;
+  --muted: #59627c;
+  --accent: #2646d4;
+  --accent-hover: #1b36b0;
+  --on-accent: #ffffff;
+  --tint: #ebefff;
+  --bar: #4668ee;
+  --track: #edf0f7;
+  --green: #0b6b47;
+  --green-tint: #e2f6ec;
+  --amber: #8a4b00;
+  --amber-tint: #fff1db;
+  --red: #b3261e;
+  --red-tint: #fdebe9;
+  --hero-1: #e9eeff;
+  --hero-2: #fff0ea;
+  --shadow: 0 1px 2px rgb(16 23 46 / 0.04), 0 10px 28px -14px rgb(16 23 46 / 0.12);
+  color-scheme: light;
+}
+.dark {
+  --canvas: #0c1122;
+  --surface: #141a2f;
+  --sunken: #1c2440;
+  --line: #2a3352;
+  --ink: #eaedf8;
+  --muted: #a3adc9;
+  --accent: #9db1ff;
+  --accent-hover: #b8c6ff;
+  --on-accent: #0c1438;
+  --tint: #222d5a;
+  --bar: #6f8bff;
+  --track: #242d4b;
+  --green: #7fdcb1;
+  --green-tint: #12362a;
+  --amber: #f6bf72;
+  --amber-tint: #3a2910;
+  --red: #ff9f95;
+  --red-tint: #431f1f;
+  --hero-1: #1b2550;
+  --hero-2: #33233a;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --font-voice: 'Newsreader Variable', Georgia, serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-tint: var(--tint);
+  --color-bar: var(--bar);
+  --color-track: var(--track);
+  --color-green: var(--green);
+  --color-green-tint: var(--green-tint);
+  --color-amber: var(--amber);
+  --color-amber-tint: var(--amber-tint);
+  --color-red: var(--red);
+  --color-red-tint: var(--red-tint);
+  --shadow-panel: var(--shadow);
+}
+
+@layer base {
+  body { @apply bg-canvas font-sans text-[15px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply text-balance font-semibold tracking-[-0.02em]; }
+  button, [role='button'], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ::selection { background: var(--tint); }
+}
+
+@layer components {
+  .panel { @apply rounded-3xl border border-line bg-surface shadow-panel; }
+  .field {
+    @apply min-h-11 w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-ink transition-colors
+      placeholder:text-muted hover:border-muted/50 focus:border-accent focus-visible:outline-offset-0 aria-invalid:border-red;
+  }
+  select.field {
+    @apply appearance-none pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237c86a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center;
+    background-repeat: no-repeat;
+  }
+  .hero { background: linear-gradient(105deg, var(--hero-1), var(--hero-1) 45%, var(--hero-2)); }
+  /* The child's own words are always set in this face, everything the app says is not. */
+  .voice { @apply font-voice text-[1.18em] leading-snug; }
+}
+
+/* The interview. It has one look, whatever theme the clinician prefers. */
+.stage {
+  --ink: #10172e; --muted: #4c5570; --surface: #fff; --sunken: #f4f6fb; --line: #e0e5f0; --accent: #2646d4;
+  --accent-hover: #1b36b0; --on-accent: #fff; --tint: #ebefff; --red: #b3261e; --red-tint: #fdebe9;
+  color-scheme: light;
+  color: var(--ink);
+  background: radial-gradient(120% 75% at 50% 0%, var(--friend, #dfe7ff) 0%, #fff 72%);
+}
+.stage :focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+
+/* Characters */
+.figure-talk { opacity: 0; }
+.lively .figure { animation: breathe 4.5s ease-in-out infinite; transform-origin: 50% 100%; }
+.lively .figure-eyes { animation: blink 5s infinite; transform-origin: 50% 51%; }
+.talking .figure-mouth { opacity: 0; }
+.talking .figure-talk { opacity: 1; animation: talk 0.26s ease-in-out infinite alternate; transform-origin: 50% 64%; }
+.halo { transform: scale(calc(1 + var(--level, 0) * var(--reach))); transition: transform 90ms linear; }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.08); } }
+@keyframes breathe { 50% { transform: translateY(-2px) scaleY(1.008); } }
+@keyframes talk { from { transform: scale(0.9, 0.35); } to { transform: scale(1, 1.05); } }
+.rise { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  :root, .dark {
+    --canvas: #fff; --surface: #fff; --sunken: #f4f6fb; --line: #d5dbe8; --ink: #000; --muted: #444;
+    --accent: #2646d4; --tint: #ebefff; --bar: #4668ee; --track: #edf0f7; --green: #0b6b47; --green-tint: #fff;
+    --amber: #7a4800; --amber-tint: #fff; --red: #b3261e; --red-tint: #fff; --shadow: none;
+  }
+  body { font-size: 10.5pt; }
+  * { print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  .keep { break-inside: avoid; }
+}
